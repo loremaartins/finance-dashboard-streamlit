@@ -6,6 +6,18 @@ from utils import generate_sample_data, load_uploaded_file
 
 st.set_page_config(page_title="Dashboard Financeiro", page_icon="💰", layout="wide")
 
+# Ajuste de tamanho da fonte dos KPIs para nunca cortar valores em telas menores
+st.markdown(
+    """
+    <style>
+    [data-testid="stMetricValue"] {
+        font-size: 1.7rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # Inicializa os dados na sessão
 if "df_finance" not in st.session_state:
     st.session_state.df_finance = generate_sample_data()
@@ -85,12 +97,13 @@ total_despesas = filtered_df[filtered_df["Tipo"] == "Despesa"]["Valor"].sum()
 saldo = total_receitas - total_despesas
 taxa_poupanca = ((saldo / total_receitas) * 100) if total_receitas > 0 else 0.0
 
-k1, k2, k3, k4 = st.columns(4)
+k1, k2 = st.columns(2)
 k1.metric("Receitas Totais", f"R$ {total_receitas:,.2f}")
 k2.metric("Despesas Totais", f"R$ {total_despesas:,.2f}")
+
+k3, k4 = st.columns(2)
 k3.metric("Saldo Líquido", f"R$ {saldo:,.2f}", delta=f"{taxa_poupanca:.1f}% poupado")
 k4.metric("Total de Transações", len(filtered_df))
-
 
 st.divider()
 
