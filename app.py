@@ -1,4 +1,4 @@
-import streamlit as st
+^import streamlit as st
 import pandas as pd
 import plotly.express as px
 from datetime import datetime
@@ -90,6 +90,7 @@ k1.metric("Receitas Totais", f"R$ {total_receitas:,.2f}")
 k2.metric("Despesas Totais", f"R$ {total_despesas:,.2f}")
 k3.metric("Saldo Líquido", f"R$ {saldo:,.2f}", delta=f"{taxa_poupanca:.1f}% poupado")
 k4.metric("Total de Transações", len(filtered_df))
+
 
 st.divider()
 
